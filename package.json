@@ -1,0 +1,13 @@
+{
+  "name": "car-explorer-pwa",
+  "version": "1.0.0",
+  "description": "PWA para explorar coches de alto rendimiento",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step needed'",
+    "start": "netlify dev"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

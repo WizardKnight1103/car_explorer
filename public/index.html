@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Explora los coches más espectaculares del mundo. Filtra por categoría, potencia, precio y más.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Car Explorer">
+
+  <title>Car Explorer — Catálogo de Alto Rendimiento</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="app-loader">
+  <div class="loader-inner">
+    <div class="loader-logo">CAR<span>EX</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-sub">Cargando catálogo</div>
+  </div>
+</div>
+
+<!-- OFFLINE BAR -->
+<div id="offline-bar">⚡ Sin conexión — mostrando datos en caché</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">CAR<span>EX</span></div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input class="search-input" id="search-input" type="search" placeholder="Buscar marca, modelo…" autocomplete="off" aria-label="Buscar coches">
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="fav-icon-btn" aria-label="Ver favoritos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="badge" id="fav-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ========== MAIN VIEW ========== -->
+  <div id="main-view">
+
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-eyebrow">Catálogo 2024 · 16 modelos exclusivos</div>
+      <h1 class="hero-title">MÁQUINAS<br><em>LEGENDARIAS</em></h1>
+      <p class="hero-desc">Explora los automóviles más extraordinarios del planeta. Desde supercars a hipercars eléctricos, filtra por especificaciones y encuentra tu próximo sueño.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">16</span>
+          <span class="stat-label">Modelos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Categorías</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">531</span>
+          <span class="stat-label">km/h top</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1914</span>
+          <span class="stat-label">CV máx</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout -->
+    <div class="layout">
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <button class="mobile-filter-toggle" id="mobile-filter-toggle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/>
+          </svg>
+          Filtros
+        </button>
+
+        <div class="sidebar-inner">
+
+          <div class="sidebar-section">
+            <div class="sidebar-title">Categoría</div>
+            <div class="filter-chips">
+              <button class="filter-chip" data-cat="hypercar">
+                Hypercar <span class="count">3</span>
+              </button>
+              <button class="filter-chip" data-cat="supercar">
+                Supercar <span class="count">6</span>
+              </button>
+              <button class="filter-chip" data-cat="sports">
+                Sport <span class="count">4</span>
+              </button>
+              <button class="filter-chip" data-cat="electric">
+                Eléctrico <span class="count">2</span>
+              </button>
+              <button class="filter-chip" data-cat="luxury">
+                Lujo <span class="count">2</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-title">Combustible</div>
+            <div class="filter-chips">
+              <button class="filter-chip" data-fuel="gasoline">
+                ⛽ Gasolina <span class="count">14</span>
+              </button>
+              <button class="filter-chip" data-fuel="electric">
+                ⚡ Eléctrico <span class="count">2</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-title">Precio máximo</div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Hasta</span>
+                <span class="range-val" id="price-val">$4M</span>
+              </div>
+              <input type="range" id="price-range" min="50000" max="4000000" step="10000" value="4000000">
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-title">Potencia máxima</div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Hasta</span>
+                <span class="range-val" id="hp-val">2000 CV</span>
+              </div>
+              <input type="range" id="hp-range" min="100" max="2000" step="10" value="2000">
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-title">Ordenar por</div>
+            <select class="sort-select" id="sort-select">
+              <option value="rating_desc">Mejor valorados</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="hp_desc">Mayor potencia</option>
+              <option value="acceleration_asc">Más rápido 0-100</option>
+              <option value="topSpeed_desc">Mayor velocidad top</option>
+            </select>
+          </div>
+
+          <button class="reset-btn" id="reset-btn">
+            Restablecer filtros
+          </button>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <section id="content">
+        <div class="content-header">
+          <div class="results-info" id="results-count">
+            Cargando…
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-grid" aria-label="Vista cuadrícula">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+              </svg>
+            </button>
+            <button class="view-btn" id="view-list" aria-label="Vista lista">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="cars-grid" role="list" aria-label="Catálogo de coches">
+          <!-- Cars rendered here -->
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <!-- END MAIN VIEW -->
+
+  <!-- ========== FAVORITES VIEW ========== -->
+  <div id="fav-view" style="display:none">
+    <div class="fav-view-header">
+      <button class="back-btn" onclick="App.showMain()">
+        ← Volver al catálogo
+      </button>
+      <h2 class="fav-view-title">FAVORITOS</h2>
+      <p class="fav-view-sub">Tus coches guardados</p>
+    </div>
+    <div id="fav-grid" class="cars-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem">
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <!-- Rendered dynamically -->
+</div>
+
+<!-- TOAST -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner" role="alert" aria-label="Instalar aplicación">
+  <div class="install-text">
+    <div class="install-title">Instala Car Explorer</div>
+    <div class="install-sub">Accede offline y más rápido desde tu pantalla de inicio</div>
+  </div>
+  <button class="install-btn" id="install-btn">Instalar</button>
+  <button class="install-close" id="install-close" aria-label="Cerrar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
